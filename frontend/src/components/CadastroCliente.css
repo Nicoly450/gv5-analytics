@@ -1,0 +1,280 @@
+/* Janela de cadastro */
+
+.cadastro-modal {
+  width: min(760px, calc(100vw - 32px));
+  max-height: 90dvh;
+  overflow-y: auto;
+  margin: auto;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 1px solid #343438;
+  border-radius: 22px;
+  color: #f5f5f5;
+  color-scheme: dark;
+
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(232, 30, 45, 0.12),
+      transparent 45%
+    ),
+    linear-gradient(145deg, #202024, #101012);
+
+  box-shadow:
+    0 35px 100px #0009,
+    0 0 45px rgba(232, 30, 45, 0.08);
+
+  animation: entradaCadastro 0.3s ease-out;
+}
+
+.cadastro-modal::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(7px);
+}
+
+/* Barra de rolagem */
+
+.cadastro-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cadastro-modal::-webkit-scrollbar-thumb {
+  background: #45454b;
+  border-radius: 10px;
+}
+
+/* Cabeçalho */
+
+.cadastro-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #303035;
+}
+
+.cadastro-header h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.cadastro-header p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: #a1a1aa;
+}
+
+.cadastro-icone {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #ff384d, #a90d1c);
+  box-shadow: 0 6px 22px #e81e2d40;
+}
+
+.cadastro-fechar {
+  margin-left: auto;
+  padding: 9px;
+  background: #27272a;
+  color: #b4b4bc;
+  border: 1px solid #36363a;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.cadastro-fechar:hover:not(:disabled) {
+  background: #38383c;
+  color: #fff;
+}
+
+/* Estrutura do formulário */
+
+.cadastro-modal h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ededed;
+  margin: 19px 0 13px;
+}
+
+.cadastro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cadastro-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #c7c7ce;
+}
+
+/* Campos de entrada */
+
+.cadastro-grid input,
+.cadastro-grid select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #39393e;
+  border-radius: 10px;
+  background: #141416;
+  color: #f4f4f5;
+  font: inherit;
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.cadastro-grid input::placeholder {
+  color: #85858e;
+}
+
+.cadastro-grid input:focus,
+.cadastro-grid select:focus {
+  outline: none;
+  border-color: #f13b4d;
+  box-shadow: 0 0 0 3px #e81e2d20;
+}
+
+/* Mensagens de erro */
+
+.cadastro-erro {
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid #e81e2d50;
+  background: #e81e2d15;
+  border-radius: 10px;
+  color: #ff9ba5;
+  font-size: 14px;
+}
+
+/* Aviso de alteração de credenciais */
+
+.usuarios-aviso-propria {
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid #f59e0b50;
+  background: #f59e0b14;
+  border-radius: 10px;
+  color: #fcd34d;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Rodapé */
+
+.cadastro-footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #303035;
+}
+
+/* Botões */
+
+.cadastro-cancelar,
+.cadastro-salvar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cadastro-cancelar {
+  background: #242428;
+  border: 1px solid #3f3f46;
+  color: #d4d4d8;
+}
+
+.cadastro-salvar {
+  background: linear-gradient(135deg, #ed233c, #b90e24);
+  border: 1px solid #fb4354;
+  color: #ffffff;
+  box-shadow: 0 5px 22px #e81e2d30;
+}
+
+.cadastro-salvar:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px #e81e2d55;
+}
+
+.cadastro-cancelar:hover:not(:disabled) {
+  background: #343438;
+}
+
+.cadastro-modal button:focus-visible {
+  outline: 2px solid #ff6879;
+  outline-offset: 3px;
+}
+
+.cadastro-modal button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Animação de abertura */
+
+@keyframes entradaCadastro {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+  .cadastro-modal {
+    padding: 20px;
+  }
+
+  .cadastro-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cadastro-header h2 {
+    font-size: 21px;
+  }
+}
+
+/* Preferência de redução de movimento */
+
+@media (prefers-reduced-motion: reduce) {
+  .cadastro-modal {
+    animation: none;
+  }
+
+  .cadastro-modal * {
+    transition: none;
+  }
+
+  .cadastro-salvar:hover:not(:disabled) {
+    transform: none;
+  }
+}

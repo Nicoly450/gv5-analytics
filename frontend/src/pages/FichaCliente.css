@@ -1,0 +1,327 @@
+.ficha-cliente {
+  width: 100%;
+  color: #f4f4f5;
+  animation: fichaEntrada 0.3s ease-out;
+}
+
+/* Barra superior */
+.ficha-barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.ficha-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ficha-voltar,
+.ficha-atualizar,
+.ficha-editar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 16px;
+  border-radius: 9px;
+  border: 1px solid #38383e;
+  background: #1e1e22;
+  color: #e4e4e7;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ficha-voltar {
+  padding-left: 0;
+  background: transparent;
+  border-color: transparent;
+}
+
+.ficha-editar {
+  background: linear-gradient(135deg, #ed233c, #b90e24);
+  border-color: #ff4354;
+  color: white;
+  box-shadow: 0 4px 20px #e81e2d25;
+}
+
+.ficha-editar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px #e81e2d50;
+}
+
+.ficha-atualizar:hover,
+.ficha-voltar:hover {
+  color: white;
+  background: #28282e;
+}
+
+/* Perfil do cliente */
+.ficha-perfil {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 26px;
+  margin-bottom: 22px;
+  border: 1px solid #343438;
+  border-radius: 18px;
+
+  background:
+    radial-gradient(
+      ellipse at left top,
+      #e81e2d14,
+      transparent 55%
+    ),
+    linear-gradient(135deg, #222226, #141416);
+}
+
+.ficha-avatar {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e81e2d45;
+  border-radius: 20px;
+  color: #ff5263;
+  background: linear-gradient(145deg, #e81e2d25, #e81e2d08);
+  box-shadow: 0 8px 20px #0003;
+}
+
+.ficha-perfil h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.ficha-perfil p {
+  color: #a1a1aa;
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+.ficha-perfil .cliente-status {
+  margin-left: auto;
+}
+
+/* Indicadores */
+.ficha-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Perfis sem acesso ao financeiro: dois indicadores ocupam a linha */
+.ficha-indicadores.sem-financeiro {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ficha-indicadores article {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid #343438;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #212125, #141416);
+  box-shadow: 0 7px 20px #0002;
+  transition: 0.2s ease;
+}
+
+.ficha-indicadores article:hover {
+  transform: translateY(-3px);
+  border-color: #e81e2d70;
+}
+
+.ficha-indicadores svg {
+  color: #ff5263;
+}
+
+.ficha-indicadores .ficha-recebido svg,
+.ficha-indicadores .ficha-recebido strong {
+  color: #34d399;
+}
+
+.ficha-indicadores span {
+  color: #a1a1aa;
+  font-size: 13px;
+}
+
+.ficha-indicadores strong {
+  font-size: clamp(18px, 1.7vw, 27px);
+  letter-spacing: -0.7px;
+  overflow-wrap: anywhere;
+}
+
+/* Navegação por abas */
+.ficha-abas {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #343438;
+}
+
+.ficha-abas button {
+  position: relative;
+  padding: 15px 19px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #a1a1aa;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ficha-abas button:hover {
+  color: white;
+  background: #ffffff06;
+}
+
+.ficha-abas button.selecionada {
+  border-bottom-color: #ff3348;
+  color: #ff5263;
+  background: linear-gradient(0deg, #e81e2d10, transparent);
+}
+
+/* Informações gerais */
+.ficha-resumo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ficha-card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #303035;
+  border-radius: 15px;
+  background: #171719;
+}
+
+.ficha-card h2 {
+  margin: 0 0 22px;
+  font-size: 17px;
+}
+
+.ficha-card p {
+  color: #a1a1aa;
+  font-size: 14px;
+}
+
+.ficha-card dl {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 1.5fr;
+  gap: 18px;
+  margin: 0;
+}
+
+.ficha-card dt {
+  color: #a1a1aa;
+  font-size: 13px;
+}
+
+.ficha-card dd {
+  margin: 0;
+  color: #f4f4f5;
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* Tabelas */
+.ficha-tabela-wrapper {
+  overflow-x: auto;
+}
+
+.ficha-tabela {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ficha-tabela th {
+  padding: 15px;
+  background: #27272b;
+  color: #b4b4bd;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ficha-tabela td {
+  padding: 16px 15px;
+  border-bottom: 1px solid #2d2d31;
+  color: #d4d4d8;
+  font-size: 13px;
+}
+
+.ficha-tabela tbody tr:hover {
+  background: #ffffff04;
+}
+
+.ficha-cliente button:focus-visible {
+  outline: 2px solid #ff6879;
+  outline-offset: 3px;
+}
+
+/* Animação */
+@keyframes fichaEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsividade */
+@media (max-width: 1100px) {
+  .ficha-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .ficha-resumo,
+  .ficha-indicadores,
+  .ficha-indicadores.sem-financeiro {
+    grid-template-columns: 1fr;
+  }
+
+  .ficha-perfil {
+    flex-wrap: wrap;
+  }
+
+  .ficha-perfil h1 {
+    font-size: 22px;
+  }
+
+  .ficha-perfil .cliente-status {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ficha-cliente {
+    animation: none;
+  }
+
+  .ficha-cliente * {
+    transition: none;
+  }
+}

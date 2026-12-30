@@ -1,0 +1,405 @@
+/* Página de clientes */
+
+.clientes-page {
+  width: 100%;
+  min-width: 0;
+  color: #f5f5f5;
+  animation: clientesEntrada 0.3s ease-out;
+}
+
+/* Cabeçalho */
+
+.clientes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.clientes-header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -1.2px;
+}
+
+.clientes-header p {
+  color: #a1a1aa;
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.clientes-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Botões */
+
+.clientes-novo,
+.clientes-atualizar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.clientes-novo {
+  border: 1px solid #ff4053;
+  background: linear-gradient(135deg, #ed233c, #ae1020);
+  box-shadow: 0 5px 20px #e81e2d30;
+}
+
+.clientes-novo:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px #e81e2d50;
+}
+
+.clientes-atualizar {
+  border: 1px solid #39393e;
+  background: #202024;
+}
+
+.clientes-atualizar:hover:not(:disabled) {
+  background: #303035;
+}
+
+.clientes-atualizar:disabled,
+.clientes-novo:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Indicadores */
+
+.clientes-indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.cliente-indicador {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 13px;
+  padding: 24px;
+  border: 1px solid #303035;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #212125, #151517);
+  box-shadow: 0 10px 30px #0002;
+  overflow: hidden;
+  transition: 0.2s ease;
+}
+
+.cliente-indicador:hover {
+  border-color: #e81e2d70;
+  transform: translateY(-3px);
+}
+
+.cliente-indicador svg {
+  color: #ff5263;
+}
+
+.cliente-indicador span {
+  color: #a1a1aa;
+  font-size: 14px;
+}
+
+.cliente-indicador strong {
+  font-size: 34px;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.indicador-ativo svg,
+.indicador-ativo strong {
+  color: #34d399;
+}
+
+.indicador-cancelado svg,
+.indicador-cancelado strong {
+  color: #fb7185;
+}
+
+/* Painel de clientes */
+
+.clientes-painel {
+  overflow: hidden;
+  border: 1px solid #303035;
+  border-radius: 16px;
+  background: #141416;
+}
+
+.clientes-ferramentas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 24px;
+}
+
+.clientes-ferramentas h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+/* Pesquisa e filtros */
+
+.clientes-filtros {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.clientes-busca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid #343438;
+  border-radius: 9px;
+  background: #1d1d20;
+  color: #a1a1aa;
+}
+
+.clientes-busca svg {
+  flex-shrink: 0;
+}
+
+.clientes-busca input {
+  width: 260px;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+}
+
+.clientes-busca:focus-within {
+  border-color: #ed233c;
+}
+
+.clientes-filtros select {
+  padding: 11px 14px;
+  border: 1px solid #343438;
+  border-radius: 9px;
+  background: #1d1d20;
+  color: #d4d4d8;
+  color-scheme: dark;
+}
+
+/* Tabela de clientes */
+
+.clientes-tabela-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.clientes-tabela {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.clientes-tabela th {
+  padding: 16px 22px;
+  background: #202024;
+  color: #b4b4bd;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.clientes-tabela td {
+  padding: 17px 22px;
+  border-bottom: 1px solid #29292d;
+  color: #bdbdc5;
+  font-size: 13px;
+}
+
+.clientes-tabela tbody tr:hover {
+  background: #ffffff04;
+}
+
+.cliente-empresa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cliente-empresa strong {
+  color: #f4f4f5;
+  font-weight: 600;
+}
+
+.cliente-avatar {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  border: 1px solid #e81e2d30;
+  background: linear-gradient(145deg, #e81e2d20, #e81e2d08);
+  color: #ff5263;
+}
+
+/* Acesso à ficha individual */
+
+.cliente-link {
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cliente-link:hover strong {
+  color: #ff5263;
+}
+
+.cliente-link:hover .cliente-avatar {
+  background: #e81e2d25;
+  box-shadow: 0 0 15px #e81e2d20;
+}
+
+/* Status do cliente */
+
+.cliente-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: #ffffff10;
+}
+
+.cliente-status.ativo {
+  color: #34d399;
+  background: #34d39915;
+  border: 1px solid #34d39930;
+}
+
+.cliente-status.cancelado {
+  color: #fb7185;
+  background: #fb718515;
+  border: 1px solid #fb718530;
+}
+
+/* Rodapé e mensagens */
+
+.clientes-rodape {
+  padding: 18px 24px;
+  color: #a1a1aa;
+  font-size: 13px;
+}
+
+.clientes-aviso {
+  padding: 24px;
+  color: #d4d4d8;
+}
+
+.clientes-sucesso {
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  border: 1px solid #34d39940;
+  border-radius: 10px;
+  background: #34d39910;
+  color: #34d399;
+}
+
+/* Animação */
+
+@keyframes clientesEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Acessibilidade */
+
+.clientes-page button:focus-visible,
+.clientes-page select:focus-visible {
+  outline: 2px solid #ff6879;
+  outline-offset: 3px;
+}
+
+/* Responsividade */
+
+@media (max-width: 800px) {
+  .app .clientes-page .clientes-indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .clientes-filtros {
+    width: 100%;
+  }
+
+  .clientes-busca {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .clientes-busca input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .clientes-acoes {
+    width: 100%;
+  }
+
+  .clientes-novo,
+  .clientes-atualizar {
+    flex: 1;
+  }
+
+  .clientes-filtros select {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clientes-page {
+    animation: none;
+  }
+
+  .clientes-page * {
+    transition: none;
+  }
+
+  .cliente-indicador:hover,
+  .clientes-novo:hover:not(:disabled) {
+    transform: none;
+  }
+}

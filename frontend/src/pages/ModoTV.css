@@ -1,0 +1,516 @@
+/* Toda a escala parte de --u, que acompanha o tamanho da tela */
+
+.tv-page {
+  --u: clamp(13px, calc(0.5vw + 0.65vh), 34px);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 52px);
+  min-height: 560px;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(
+      ellipse 60% 55% at 50% 62%,
+      rgba(239, 38, 59, 0.13),
+      transparent 70%
+    ),
+    linear-gradient(#0d0d10, #08080a);
+
+  color: #f4f4f5;
+  font-size: var(--u);
+  border: 1px solid #2a2a30;
+  border-radius: 16px;
+}
+
+.tv-page * {
+  box-sizing: border-box;
+}
+
+.tv-page:fullscreen {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+.tv-page:fullscreen.tv-ocioso {
+  cursor: none;
+}
+
+/* Topo */
+
+.tv-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2em;
+  padding: 1.5em 1.8em 0;
+}
+
+.tv-titulo {
+  animation: tvEntrada 0.7s ease-out both;
+}
+
+.tv-titulo h1 {
+  margin: 0 0 0.2em;
+  font-size: 1.75em;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.tv-titulo span,
+.tv-estado {
+  color: #a1a1aa;
+  font-size: 0.95em;
+}
+
+.tv-estado {
+  display: grid;
+  gap: 0.3em;
+  justify-items: end;
+  white-space: nowrap;
+}
+
+.tv-ponto {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.5em;
+  background: #34d399;
+  border-radius: 50%;
+}
+
+.tv-ponto.offline {
+  background: #fb7185;
+}
+
+.tv-erro {
+  margin: 0.8em 1.8em 0;
+  padding: 0.6em 0.9em;
+  color: #fb7185;
+  background: rgba(239, 38, 59, 0.1);
+  border-radius: 8px;
+}
+
+.tv-espera {
+  margin: auto;
+  color: #a1a1aa;
+}
+
+/* Ambiente: a cena ocupa a área e cada tela posiciona o painel */
+
+.tv-ambiente {
+  position: relative;
+  flex: 1;
+  display: grid;
+  min-height: 0;
+}
+
+.tv-cena {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tv-cena canvas {
+  display: block;
+  animation: tvSurgir 0.9s ease-out both;
+}
+
+.tv-sem3d {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: #a1a1aa;
+  text-align: center;
+}
+
+.tv-painel {
+  min-width: 0;
+  animation: tvEntrada 0.9s 0.15s ease-out both;
+}
+
+/* Executivo: símbolo ao centro, números dos dois lados */
+
+.tv-area-executivo .tv-cena {
+  grid-area: 1 / 1;
+}
+
+.tv-area-executivo .tv-painel {
+  grid-area: 1 / 1;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+/* Financeiro: linha do tempo larga, números em faixa */
+
+.tv-area-financeiro .tv-ambiente {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+/* Comercial e produtividade: painel à esquerda */
+
+.tv-area-comercial .tv-ambiente,
+.tv-area-produtividade .tv-ambiente {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.tv-area-comercial .tv-cena,
+.tv-area-produtividade .tv-cena {
+  grid-area: 1 / 2;
+}
+
+/* Marketing, metas e destaques: painel à direita */
+
+.tv-area-marketing .tv-ambiente,
+.tv-area-metas .tv-ambiente,
+.tv-area-destaques .tv-ambiente {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.tv-lado {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5em;
+  height: 100%;
+  margin: 0;
+  padding: 0 1.8em;
+}
+
+.tv-lado-direito {
+  max-width: 32em;
+}
+
+.tv-area-executivo .tv-lado-direito {
+  text-align: right;
+}
+
+.tv-area-executivo .tv-lado {
+  padding: 0 4.5em;
+  gap: 2.2em;
+}
+
+.tv-area-executivo .tv-indicador strong {
+  font-size: 3.7em;
+}
+
+.tv-faixa {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1em 2em;
+  padding: 0.4em 1.8em 0.6em;
+}
+
+/* Indicadores */
+
+.tv-indicador,
+.tv-destaques li {
+  display: grid;
+  gap: 0.15em;
+}
+
+.tv-indicador > span,
+.tv-destaques span {
+  color: #c9c9d0;
+  font-size: 1.1em;
+}
+
+.tv-indicador strong,
+.tv-destaques strong {
+  font-size: 3.1em;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.tv-indicador strong {
+  white-space: nowrap;
+}
+
+.tv-indicador small,
+.tv-destaques small {
+  color: #a1a1aa;
+  font-size: 0.95em;
+}
+
+.tv-indicador svg {
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.35em;
+  vertical-align: -0.15em;
+}
+
+.tv-destaques {
+  list-style: none;
+}
+
+.tv-destaques strong {
+  font-size: 2.3em;
+}
+
+.tv-destaques small {
+  color: #f4f4f5;
+}
+
+.tv-verde { color: #34d399; }
+.tv-vermelho { color: #fb7185; }
+.tv-amarelo { color: #fbbf24; }
+
+.tv-observacao {
+  margin: 0;
+  color: #a1a1aa;
+  font-size: 0.95em;
+}
+
+.tv-legenda {
+  display: grid;
+  gap: 0.4em;
+  margin: 0;
+  padding: 0;
+  color: #a1a1aa;
+  font-size: 0.95em;
+  list-style: none;
+}
+
+.tv-legenda i {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.55em;
+  border-radius: 2px;
+}
+
+.tv-cor-vermelho { background: #ef263b; }
+.tv-cor-verde { background: #12b981; }
+.tv-cor-grafite { background: #71717a; }
+.tv-cor-claro { background: #f4f4f5; }
+
+.tv-tabela {
+  border-collapse: collapse;
+  font-size: 1.35em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tv-tabela th,
+.tv-tabela td {
+  padding: 0.55em 0 0.55em 1.6em;
+  text-align: right;
+  border-bottom: 1px solid #26262c;
+  white-space: nowrap;
+}
+
+.tv-tabela th {
+  color: #a1a1aa;
+  background: transparent;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.tv-tabela th:first-child,
+.tv-tabela td:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+/* Rodapé: progresso sempre visível, controles só quando há uso */
+
+.tv-rodape {
+  padding: 0.6em 1.8em 1em;
+}
+
+.tv-progresso {
+  height: 2px;
+  overflow: hidden;
+  background: #26262c;
+  border-radius: 2px;
+}
+
+.tv-progresso i {
+  display: block;
+  height: 100%;
+  background: #ef263b;
+  transform-origin: left;
+  animation: tvProgresso linear both;
+}
+
+.tv-controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6em 1.5em;
+  padding-top: 0.8em;
+  transition: opacity 0.5s ease;
+}
+
+.tv-ocioso .tv-controles:not(:has(:focus-visible)) {
+  opacity: 0;
+}
+
+.tv-controles nav,
+.tv-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.tv-controles button,
+.tv-controles select {
+  height: 2.6em;
+  color: #c4c4cc;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.95em;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.tv-controles nav button {
+  padding: 0 0.8em;
+}
+
+.tv-controles nav button.ativo {
+  color: #fff;
+  background: rgba(239, 38, 59, 0.18);
+}
+
+.tv-botoes button {
+  display: grid;
+  place-items: center;
+  width: 2.6em;
+  padding: 0;
+}
+
+.tv-botoes .tv-movimento {
+  display: flex;
+  gap: 0.5em;
+  width: auto;
+  margin-right: 0.6em;
+  padding: 0 0.8em;
+}
+
+.tv-botoes svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.tv-controles button:hover {
+  color: #fff;
+  background: #222228;
+}
+
+.tv-botoes label {
+  margin-right: 0.6em;
+  color: #a1a1aa;
+  font-size: 0.95em;
+}
+
+.tv-botoes select {
+  margin-left: 0.5em;
+  padding: 0 0.5em;
+  background: #19191d;
+  border-color: #303036;
+}
+
+.tv-page button:focus-visible,
+.tv-page select:focus-visible {
+  outline: 2px solid #fb7185;
+  outline-offset: 2px;
+}
+
+@keyframes tvEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes tvSurgir {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes tvProgresso {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Tablet e celular: cena em cima, números embaixo */
+
+@media (max-width: 900px) {
+  .tv-page {
+    height: auto;
+    min-height: calc(100vh - 32px);
+  }
+
+  .tv-page:fullscreen {
+    overflow: auto;
+  }
+
+  .tv-topo {
+    padding: 1.2em 1.1em 0;
+  }
+
+  .tv-page .tv-ambiente {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 300px auto;
+  }
+
+  .tv-page .tv-cena {
+    grid-area: 1 / 1;
+  }
+
+  .tv-page .tv-painel {
+    grid-area: 2 / 1;
+  }
+
+  .tv-page .tv-lado {
+    height: auto;
+    padding: 1.1em;
+    gap: 1.2em;
+  }
+
+  .tv-page .tv-indicador strong,
+  .tv-destaques strong {
+    font-size: 1.8em;
+  }
+
+  .tv-tabela {
+    font-size: 1em;
+  }
+
+  .tv-tabela th,
+  .tv-tabela td {
+    padding-left: 0.8em;
+    white-space: normal;
+  }
+
+  .tv-rodape {
+    padding: 0.6em 1.1em 1em;
+  }
+}
+
+/* Movimento desligado pela pessoa ou pelo sistema */
+
+.tv-parado *,
+.tv-parado .tv-cena canvas {
+  animation: none;
+  transition: none;
+}

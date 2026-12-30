@@ -1,0 +1,199 @@
+.painel-principal {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr);
+  gap: 14px;
+}
+
+.painel-faturamento .card-header {
+  margin-bottom: 10px;
+}
+
+.app .painel-faturamento h2 {
+  margin-bottom: 4px;
+  color: #a1a1aa;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.numero-principal {
+  margin-right: 12px;
+  font-size: 32px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.variacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.legenda-grafico {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 0 0;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.legenda-grafico i {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.legenda-grafico span {
+  margin-left: auto;
+}
+
+.cor-faturado {
+  background: #ef263b;
+}
+
+.cor-recebido {
+  margin-left: 10px;
+  background: #34d399;
+}
+
+/* Alertas que levam à tela de origem */
+
+.painel-atencao h2 {
+  margin-bottom: 6px;
+}
+
+.painel-atencao ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.painel-atencao li + li {
+  border-top: 1px solid #2a2a30;
+}
+
+.painel-atencao button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 0;
+  color: #d4d4d8;
+  background: none;
+  border: 0;
+  font-size: 13px;
+  text-align: left;
+}
+
+.painel-atencao button strong {
+  margin-right: 3px;
+  color: #fbbf24;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.painel-atencao button small {
+  display: block;
+  margin-top: 2px;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.painel-atencao button svg {
+  flex-shrink: 0;
+  color: #71717a;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.painel-atencao button:hover svg {
+  color: #fb7185;
+  transform: translateX(3px);
+}
+
+.tudo-certo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #34d399;
+  font-size: 13px;
+}
+
+/* Números de apoio, sem caixas separadas */
+
+.faixa-numeros {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 20px 4px;
+}
+
+.faixa-numeros dt {
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.faixa-numeros dd {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.painel-marketing {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+.caminho {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.caminho li {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.caminho span,
+.caminho small {
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.caminho strong {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 1100px) {
+  .painel-principal,
+  .painel-marketing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .faixa-numeros {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .faixa-numeros,
+  .caminho {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

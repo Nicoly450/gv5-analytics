@@ -1,0 +1,5 @@
+# API
+-r requirements-api.txt
+# Carga da planilha
+pandas==3.1.2
+openpyxl==3.1.5

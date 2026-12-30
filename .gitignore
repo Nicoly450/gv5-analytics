@@ -1,0 +1,37 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node.js
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Configurações de ambiente
+.env
+.env.*
+!.env.example
+*.cnf
+
+# Banco de dados e backups
+banco_de_dados.xlsx
+*.sql.gz
+*.mwb.bak
+backups/
+
+# Arquivos locais
+faculdade/
+audios_feedback/
+*.zip
+*.log
+~$*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

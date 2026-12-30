@@ -1,0 +1,595 @@
+/* Módulo comercial */
+.main-content {
+  min-width: 0;
+}
+
+.comercial-page {
+  width: 100%;
+  min-width: 0;
+  color: #f4f4f5;
+  animation: comercialEntrada 0.3s ease-out;
+}
+
+.comercial-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.comercial-header h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+
+.comercial-header p {
+  color: #a1a1aa;
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.comercial-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Botões */
+.comercial-atualizar,
+.comercial-novo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 17px;
+  border: 1px solid #39393e;
+  border-radius: 10px;
+  background: #202024;
+  color: #f5f5f5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.comercial-novo {
+  background: linear-gradient(135deg, #ed233c, #b90e24);
+  border-color: #ff4354;
+  box-shadow: 0 5px 20px #e81e2d30;
+}
+
+.comercial-novo:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 24px #e81e2d55;
+}
+
+.comercial-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Indicadores comerciais */
+.comercial-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.comercial-indicadores article {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 21px;
+  border: 1px solid #303035;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #222226, #141416);
+  box-shadow: 0 8px 25px #0002;
+}
+
+.comercial-indicadores svg {
+  color: #ff5263;
+}
+
+.comercial-indicadores span {
+  color: #a1a1aa;
+  font-size: 13px;
+}
+
+.comercial-indicadores strong {
+  font-size: clamp(20px, 1.8vw, 29px);
+  letter-spacing: -0.7px;
+  overflow-wrap: anywhere;
+}
+
+.comercial-indicadores .indicador-ganhos strong,
+.comercial-indicadores .indicador-ganhos svg {
+  color: #34d399;
+}
+
+/* Pesquisa e filtros */
+.comercial-filtros {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.comercial-busca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  border: 1px solid #35353a;
+  border-radius: 9px;
+  background: #1d1d20;
+  color: #a1a1aa;
+}
+
+.comercial-busca input {
+  width: 250px;
+  max-width: 100%;
+  min-height: 42px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 13px;
+}
+
+.comercial-busca:focus-within {
+  border-color: #ed233c;
+}
+
+.comercial-filtros select {
+  padding: 12px;
+  color: #e4e4e7;
+  background: #1d1d20;
+  border: 1px solid #35353a;
+  border-radius: 9px;
+  color-scheme: dark;
+}
+
+.comercial-filtros > span {
+  color: #a1a1aa;
+  font-size: 13px;
+}
+
+/* Quadro Kanban */
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(235px, 1fr));
+  gap: 13px;
+  align-items: start;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0 0 16px;
+}
+
+.kanban-coluna {
+  min-width: 0;
+  border: 1px solid #303035;
+  border-radius: 13px;
+  background: #141416;
+  overflow: hidden;
+}
+
+/* Cabeçalho das etapas */
+.kanban-coluna-header {
+  padding: 15px;
+  border-top: 3px solid #d97706;
+  border-bottom: 1px solid #303035;
+  background: #1d1d20;
+}
+
+.kanban-coluna:nth-child(2) .kanban-coluna-header {
+  border-top-color: #a1a1aa;
+}
+
+.kanban-coluna:nth-child(3) .kanban-coluna-header {
+  border-top-color: #fbbf24;
+}
+
+.kanban-coluna:nth-child(4) .kanban-coluna-header {
+  border-top-color: #f97316;
+}
+
+.kanban-coluna.ganha .kanban-coluna-header {
+  border-top-color: #34d399;
+}
+
+.kanban-coluna.perdida .kanban-coluna-header {
+  border-top-color: #f43f5e;
+}
+
+.kanban-etapa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.kanban-etapa h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.kanban-etapa > span {
+  padding: 4px 8px;
+  background: #ffffff10;
+  border-radius: 7px;
+  color: #d4d4d8;
+  font-size: 11px;
+}
+
+.kanban-coluna-header > strong {
+  color: #a1a1aa;
+  font-size: 13px;
+}
+
+/* Listagem de cartões */
+.kanban-cartoes {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-height: 150px;
+  max-height: 65vh;
+  overflow-y: auto;
+  padding: 11px;
+}
+
+.kanban-card {
+  padding: 15px;
+  border: 1px solid #35353b;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #252529, #1d1d20);
+  box-shadow: 0 5px 15px #0002;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.kanban-card[draggable="true"] {
+  cursor: grab;
+}
+
+.kanban-card[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.kanban-card:hover {
+  border-color: #e81e2d70;
+  box-shadow: 0 5px 18px #0005;
+}
+
+.kanban-empresa {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.kanban-empresa svg {
+  color: #ff5263;
+  flex-shrink: 0;
+}
+
+.kanban-empresa h3 {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.kanban-valor {
+  display: block;
+  margin: 13px 0 11px;
+  font-size: 20px;
+  color: #f4f4f5;
+  letter-spacing: -0.5px;
+}
+
+.ganha .kanban-valor {
+  color: #34d399;
+}
+
+.kanban-origem {
+  display: inline-block;
+  padding: 5px 8px;
+  color: #fda4af;
+  background: #e81e2d14;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.kanban-detalhes {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 14px;
+  color: #a1a1aa;
+  font-size: 11px;
+}
+
+.kanban-detalhes span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.kanban-card select {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 14px;
+  padding: 8px;
+  border: 1px solid #39393e;
+  border-radius: 7px;
+  background: #141416;
+  color: #d4d4d8;
+  color-scheme: dark;
+  font-size: 11px;
+}
+
+.kanban-motivo {
+  color: #fda4af;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.kanban-vazio {
+  color: #a1a1aa;
+  font-size: 12px;
+  text-align: center;
+  padding: 24px 5px;
+}
+
+/* Barras de rolagem */
+.kanban::-webkit-scrollbar,
+.kanban-cartoes::-webkit-scrollbar {
+  width: 5px;
+  height: 6px;
+}
+
+.kanban::-webkit-scrollbar-thumb,
+.kanban-cartoes::-webkit-scrollbar-thumb {
+  background: #45454b;
+  border-radius: 8px;
+}
+
+/* Confirmação de ganho ou perda */
+.comercial-modal {
+  box-sizing: border-box;
+  width: min(480px, calc(100vw - 30px));
+  max-height: calc(100vh - 30px);
+  overflow-y: auto;
+  margin: auto;
+  padding: 25px;
+  border: 1px solid #3f3f46;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #242428, #151517);
+  color: #f4f4f5;
+  box-shadow: 0 25px 80px #0009;
+}
+
+.comercial-modal::backdrop {
+  background: #000b;
+  backdrop-filter: blur(6px);
+}
+
+.comercial-modal h2 {
+  margin: 0 0 16px;
+  font-size: 23px;
+}
+
+.comercial-modal p,
+.comercial-modal label {
+  color: #b4b4bd;
+  font-size: 14px;
+}
+
+.comercial-modal textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid #414147;
+  border-radius: 9px;
+  background: #111113;
+  color: white;
+  resize: vertical;
+}
+
+/* Fechamento do negócio */
+.fechamento-campos {
+  display: grid;
+  gap: 14px;
+}
+
+.fechamento-campos p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.fechamento-campos label {
+  display: grid;
+  gap: 6px;
+}
+
+.fechamento-linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.fechamento-campos select,
+.fechamento-campos input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #414147;
+  border-radius: 9px;
+  background: #111113;
+  color: white;
+  font: inherit;
+}
+
+.fechamento-erro {
+  padding: 12px;
+  border: 1px solid #e81e2d50;
+  border-radius: 9px;
+  background: #e81e2d15;
+  color: #ff9ba5 !important;
+}
+
+@media (max-width: 520px) {
+  .fechamento-linha {
+    grid-template-columns: 1fr;
+  }
+}
+
+.comercial-modal footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.comercial-modal footer button:not(.comercial-novo) {
+  padding: 10px 15px;
+  background: #28282c;
+  color: #e4e4e7;
+  border: 1px solid #3f3f46;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+/* Formulário de novas oportunidades */
+.negocio-pesquisa {
+  color: #c7c7ce;
+  font-size: 13px;
+}
+
+.negocio-busca input {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 9px;
+  padding: 12px 14px;
+  border: 1px solid #39393e;
+  border-radius: 9px;
+  background: #141416;
+  color: #f4f4f5;
+  font: inherit;
+}
+
+.negocio-resultados {
+  max-height: 180px;
+  overflow-y: auto;
+  margin-top: 7px;
+  border: 1px solid #39393e;
+  border-radius: 9px;
+}
+
+.negocio-resultados button {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-bottom: 1px solid #343438;
+  background: #1c1c20;
+  color: #e4e4e7;
+  text-align: left;
+  cursor: pointer;
+}
+
+.negocio-resultados button:hover {
+  background: #e81e2d15;
+}
+
+.negocio-resultados button span {
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.negocio-selecionada {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid #34d39940;
+  border-radius: 8px;
+  background: #34d39910;
+  color: #34d399;
+}
+
+.negocio-etapa-inicial span {
+  padding: 7px 13px;
+  border-radius: 8px;
+  background: #f59e0b15;
+  color: #fbbf24;
+  font-size: 13px;
+}
+
+/* Notificações */
+.comercial-sucesso,
+.comercial-erro {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.comercial-sucesso {
+  color: #34d399;
+  border: 1px solid #34d39940;
+  background: #34d39910;
+}
+
+.comercial-erro {
+  color: #fda4af;
+  border: 1px solid #f43f5e40;
+  background: #f43f5e10;
+}
+
+.comercial-page :is(button, select, input, textarea):focus-visible {
+  outline: 2px solid #ff6879;
+  outline-offset: 2px;
+}
+
+/* Animação e responsividade */
+@keyframes comercialEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1100px) {
+  .comercial-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .comercial-indicadores {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comercial-page {
+    animation: none;
+  }
+
+  .comercial-page * {
+    transition: none;
+  }
+}

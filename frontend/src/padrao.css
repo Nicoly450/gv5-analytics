@@ -1,0 +1,470 @@
+/* Padrão visual único das telas (RNF-14).
+   Carregado por último: vale para todas as abas. */
+
+.app .main-content {
+  padding: 24px 26px;
+}
+
+/* Cabeçalho */
+
+.app :is(.header, .clientes-header, .comercial-header, .marketing-header, .financeiro-header, .estrategia-header) {
+  gap: 16px;
+  margin: 0 0 20px;
+}
+
+.app :is(.header, .clientes-header, .comercial-header, .marketing-header, .financeiro-header, .estrategia-header) h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.app :is(.header, .clientes-header, .comercial-header, .marketing-header, .financeiro-header, .estrategia-header) p {
+  margin: 4px 0 0;
+  color: #a1a1aa;
+  font-size: 13px;
+}
+
+/* Botões */
+
+.app :is(
+  .refresh-button,
+  .clientes-novo, .clientes-atualizar,
+  .comercial-novo, .comercial-atualizar,
+  .marketing-primario, .marketing-secundario,
+  .financeiro-primario, .financeiro-secundario,
+  .estrategia-button
+) {
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.app :is(.clientes-novo, .comercial-novo, .marketing-primario, .financeiro-primario) {
+  background: #dc1f34;
+  border-color: #dc1f34;
+}
+
+.app :is(.clientes-novo, .comercial-novo, .marketing-primario, .financeiro-primario):hover:not(:disabled) {
+  background: #ef263b;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Indicadores: um painel só, com os quatro primeiros em destaque */
+
+.app :is(.clientes-indicadores, .comercial-indicadores, .marketing-indicadores, .financeiro-indicadores, .estrategia-kpis) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  background: #2a2a30;
+  border: 1px solid #2a2a30;
+  border-radius: 12px;
+}
+
+.app .clientes-indicadores {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.app :is(.clientes-indicadores, .comercial-indicadores, .marketing-indicadores, .financeiro-indicadores, .estrategia-kpis) > article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 5px 8px;
+  padding: 15px 18px;
+  background: #151518;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.app :is(.clientes-indicadores, .comercial-indicadores, .marketing-indicadores, .financeiro-indicadores, .estrategia-kpis) > article svg {
+  width: 15px;
+  height: 15px;
+  color: #71717a;
+}
+
+.app :is(.clientes-indicadores, .comercial-indicadores, .marketing-indicadores, .financeiro-indicadores, .estrategia-kpis) > article span {
+  color: #b4b4bd;
+  font-size: 12.5px;
+}
+
+.app :is(.clientes-indicadores, .comercial-indicadores, .marketing-indicadores, .financeiro-indicadores, .estrategia-kpis) > article strong {
+  grid-column: 1 / -1;
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.app :is(.marketing-indicadores, .financeiro-indicadores) > article:nth-child(n + 5) {
+  padding: 11px 18px;
+  background: #111113;
+}
+
+.app :is(.marketing-indicadores, .financeiro-indicadores) > article:nth-child(n + 5) strong {
+  font-size: 16px;
+}
+
+/* Painéis */
+
+.app :is(.chart-card, .marketing-card, .financeiro-card, .estrategia-painel, .estrategia-meta, .clientes-painel) {
+  background: #151518;
+  border: 1px solid #2a2a30;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.app :is(.chart-card, .marketing-card, .financeiro-card, .estrategia-painel, .estrategia-meta) {
+  padding: 18px;
+}
+
+.app .estrategia-meta:hover {
+  border-color: #2a2a30;
+  transform: none;
+}
+
+.app .estrategia-meta > strong {
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.app :is(.chart-card, .marketing-card, .financeiro-card, .estrategia-painel, .clientes-ferramentas) h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.app .clientes-ferramentas {
+  padding: 14px 18px;
+}
+
+/* Filtros */
+
+.app :is(.marketing-filtros, .financeiro-filtros) {
+  gap: 12px;
+  padding: 0;
+  margin-bottom: 18px;
+  background: none;
+  border: 0;
+}
+
+.app :is(.marketing-filtros, .financeiro-filtros) label {
+  gap: 5px;
+}
+
+.app :is(.marketing-filtros, .financeiro-filtros) :is(input, select) {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+/* Abas internas */
+
+.app :is(.financeiro-abas, .estrategia-abas) {
+  gap: 4px;
+  margin: 0 0 18px;
+}
+
+.app :is(.financeiro-abas, .estrategia-abas) button {
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+/* Tabelas */
+
+.app :is(.clientes-tabela, .marketing-tabela, .financeiro-tabela, .estrategia-tabela, .table-scroll) th {
+  padding-top: 9px;
+  padding-bottom: 9px;
+  color: #a1a1aa;
+  background: transparent;
+  border-bottom: 1px solid #2a2a30;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.app :is(.clientes-tabela, .marketing-tabela, .financeiro-tabela, .estrategia-tabela, .table-scroll) td {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-bottom-color: #222227;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.app .cliente-avatar {
+  width: 30px;
+  height: 30px;
+  color: #a1a1aa;
+  background: #1f1f23;
+  border-color: #2a2a30;
+}
+
+/* Funil e tarefas */
+
+.app .kanban-card {
+  background: #1b1b1f;
+  border-color: #2a2a30;
+  box-shadow: none;
+}
+
+.app .kanban-valor {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+@media (max-width: 1000px) {
+  .app :is(.comercial-indicadores, .marketing-indicadores, .financeiro-indicadores, .estrategia-kpis) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .app .main-content {
+    padding: 16px;
+  }
+
+  .app :is(.clientes-indicadores, .comercial-indicadores, .marketing-indicadores, .financeiro-indicadores, .estrategia-kpis) > article {
+    padding: 12px;
+  }
+
+  .app :is(.clientes-indicadores, .comercial-indicadores, .marketing-indicadores, .financeiro-indicadores, .estrategia-kpis) > article strong {
+    font-size: 18px;
+  }
+}
+
+/* Valores: diminuem até caber inteiros, sem quebrar o número.
+   Cada letra ocupa cerca de 0,56 do tamanho da fonte. */
+
+.app :is(.comercial-indicadores, .marketing-indicadores, .financeiro-indicadores, .ficha-indicadores) > article,
+.app .estrategia-meta {
+  container-type: inline-size;
+}
+
+.app :is(article, .estrategia-meta) > strong.valor {
+  --maior: 24px;
+  font-size: clamp(11px, calc(100cqi / (var(--letras) * 0.56)), var(--maior));
+  white-space: nowrap;
+}
+
+.app .estrategia-meta > strong.valor {
+  --maior: 22px;
+}
+
+.app :is(.marketing-indicadores, .financeiro-indicadores) > article:nth-child(n + 5) > strong.valor {
+  --maior: 16px;
+}
+
+/* Filtro aplicado */
+
+.app select.filtrando {
+  color: #fda4af;
+  border-color: #ef263b;
+}
+
+.filtro-ativo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  color: #fda4af;
+  background: #ef263b12;
+  border: 1px solid #ef263b40;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.filtro-ativo svg {
+  flex-shrink: 0;
+}
+
+.app .filtro-ativo button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 5px 10px;
+  color: #f4f4f5;
+  background: #28282c;
+  border: 1px solid #3f3f46;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app .filtro-ativo button:hover {
+  border-color: #ef263b;
+}
+
+/* Aviso abaixo de um campo */
+
+.campo-aviso {
+  color: #fb7185;
+  font-size: 12px;
+}
+
+.campo-aviso:empty {
+  display: none;
+}
+
+/* Tabelas longas: rolam na própria área, com os títulos das colunas,
+   a primeira coluna e as ações sempre visíveis */
+
+.app :is(.clientes-tabela-wrapper, .financeiro-tabela-wrapper, .marketing-tabela-wrapper, .ficha-tabela-wrapper, .estrategia-tabela, .table-scroll) {
+  max-height: max(300px, calc(100dvh - 250px));
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #45454b transparent;
+}
+
+.app :is(.clientes-tabela-wrapper, .financeiro-tabela-wrapper, .marketing-tabela-wrapper, .ficha-tabela-wrapper, .estrategia-tabela, .table-scroll) {
+  --fundo-tabela: #151518;
+}
+
+.app .ficha-tabela-wrapper {
+  --fundo-tabela: #171719;
+}
+
+/* A linha é sombra porque a borda não acompanha a célula fixa */
+.app :is(.clientes-tabela-wrapper, .financeiro-tabela-wrapper, .marketing-tabela-wrapper, .ficha-tabela-wrapper, .estrategia-tabela, .table-scroll) thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--fundo-tabela);
+  border-bottom: 0;
+  box-shadow: inset 0 -1px #2a2a30;
+}
+
+.app :is(.clientes-tabela-wrapper, .financeiro-tabela-wrapper, .marketing-tabela-wrapper, .ficha-tabela-wrapper, .estrategia-tabela, .table-scroll) tr > :first-child:not([colspan]),
+.app .tabela-ranking tr > :nth-child(2),
+.app .com-acoes tr > :last-child:not([colspan]) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--fundo-tabela);
+}
+
+.app .com-acoes tr > :last-child:not([colspan]) {
+  right: 0;
+  left: auto;
+}
+
+.app .tabela-ranking tr > :first-child {
+  box-sizing: border-box;
+  width: 78px;
+  min-width: 78px;
+}
+
+.app .tabela-ranking tr > :nth-child(2) {
+  left: 78px;
+}
+
+.app :is(.clientes-tabela-wrapper, .financeiro-tabela-wrapper, .marketing-tabela-wrapper, .ficha-tabela-wrapper, .estrategia-tabela, .table-scroll) thead tr > :first-child:not([colspan]),
+.app .tabela-ranking thead tr > :nth-child(2),
+.app .com-acoes thead tr > :last-child:not([colspan]) {
+  z-index: 3;
+}
+
+.app .financeiro-concluido {
+  color: #8b8b94;
+}
+
+/* Janela menor ou zoom maior: colunas mais próximas */
+
+@media (max-width: 1280px) {
+  .app :is(.clientes-tabela, .marketing-tabela, .financeiro-tabela, .estrategia-tabela) :is(th, td) {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .app :is(.clientes-tabela, .financeiro-tabela) {
+    min-width: 740px;
+  }
+}
+
+/* Título e ações do módulo acompanham a rolagem */
+
+@media (min-width: 701px) and (min-height: 480px) {
+  .app :is(.header, .clientes-header, .comercial-header, .marketing-header, .financeiro-header, .estrategia-header) {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    margin: -12px -26px 8px;
+    padding: 12px 26px;
+    background: #0b0b0d;
+  }
+}
+
+/* Abas em mais de uma linha quando faltar espaço, sem esconder nenhuma */
+.app :is(.financeiro-abas, .estrategia-abas, .ficha-abas) {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+@media (max-width: 700px) {
+  .app :is(.financeiro-abas, .estrategia-abas, .ficha-abas) button {
+    flex: 1 0 auto;
+    padding: 9px 10px;
+  }
+
+  .app :is(.clientes-tabela-wrapper, .financeiro-tabela-wrapper, .marketing-tabela-wrapper, .ficha-tabela-wrapper, .estrategia-tabela, .table-scroll) {
+    max-height: 72dvh;
+  }
+
+  .app :is(.clientes-tabela-wrapper, .financeiro-tabela-wrapper, .marketing-tabela-wrapper, .ficha-tabela-wrapper, .estrategia-tabela, .table-scroll) table:not(.tabela-ranking) tr > :first-child:not([colspan]) {
+    min-width: 92px;
+    max-width: 130px;
+    overflow-wrap: break-word;
+  }
+
+  .app .tabela-ranking tr > :nth-child(2) {
+    position: static;
+  }
+
+  /* As ações ficam só com o ícone; o nome continua para leitores */
+  .app .com-acoes .financeiro-baixa span,
+  .app .com-acoes .financeiro-concluido {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .app .com-acoes .financeiro-baixa {
+    padding: 9px;
+  }
+
+  /* A pesquisa acompanha a largura da tela */
+  .app :is(.comercial-busca, .financeiro-busca, .marketing-busca, .clientes-busca) {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .app :is(.comercial-busca, .financeiro-busca, .marketing-busca) input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .app .financeiro-tabela-filtros {
+    width: 100%;
+  }
+}
+
+/* Ficha do cliente: um painel por linha antes de os dados apertarem */
+@media (max-width: 900px) {
+  .app .ficha-resumo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app .ficha-card dl {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 14px 12px;
+  }
+}

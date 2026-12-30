@@ -1,0 +1,72 @@
+/* Explicação dos indicadores */
+
+/* Sem largura própria: o ícone ocupa o respiro ao lado da palavra e
+   não cai sozinho na linha seguinte */
+.app .dica {
+  display: inline-flex;
+  width: 0;
+  margin-left: 4px;
+  vertical-align: -2px;
+}
+
+/* A área de toque é maior que o ícone, sem mudar o espaçamento */
+.app .dica .dica-botao {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 0;
+  color: #8b8b94;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: help;
+}
+
+.app .dica .dica-botao::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.app .dica .dica-botao:is(:hover, [aria-expanded="true"]) {
+  color: #fb7185;
+}
+
+.app .dica .dica-botao:focus-visible {
+  outline: 2px solid #ff6879;
+  outline-offset: 2px;
+}
+
+.app .dica .dica-botao svg {
+  width: 13px;
+  height: 13px;
+  color: inherit;
+}
+
+.app .dica .dica-texto {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(290px, calc(100vw - 20px));
+  margin: 0;
+  padding: 11px 13px;
+  color: #d4d4d8;
+  background: #222226;
+  border: 1px solid #3a3a41;
+  border-radius: 9px;
+  box-shadow: 0 10px 30px #000a;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: left;
+  white-space: normal;
+}
+
+.app .dica .dica-texto b {
+  display: block;
+  margin-bottom: 3px;
+  color: #f4f4f5;
+  font-weight: 600;
+}
